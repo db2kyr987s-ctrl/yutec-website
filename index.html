@@ -1,0 +1,656 @@
+<!doctype html><html lang="en" class="js"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YUTEC | Preview</title><style>/* YUTEC theme — graphite, brick, beige, white */
+:root{
+	--graphite:#2b2d31;--graphite-2:#3a3d43;--brick:#a5452f;--brick-dark:#873725;
+	--beige:#e9e1d3;--beige-2:#f6f2ea;--white:#fff;--ink:#23252a;--muted:#6b6862;
+	--max:1180px;--font:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.65;color:var(--ink);background:var(--beige-2);-webkit-font-smoothing:antialiased}
+body.nav-open,body.lb-open,.has-intro body{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brick)}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.container{width:min(var(--max),100% - 40px);margin-inline:auto}
+.center{text-align:center;margin-top:48px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:20000}
+.skip-link:focus{left:8px}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+
+.btn{display:inline-block;padding:.95rem 1.7rem;background:var(--brick);border:1px solid var(--brick);color:#fff;text-decoration:none;font-weight:600;letter-spacing:.03em;border-radius:2px;cursor:pointer;font:inherit;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--brick-dark);border-color:var(--brick-dark)}
+.btn--ghost{background:transparent;border-color:rgba(255,255,255,.65)}
+.btn--ghost:hover{background:#fff;color:var(--graphite);border-color:#fff}
+.btn--outline{background:transparent;color:var(--graphite);border-color:var(--graphite)}
+.btn--outline:hover{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.btn--small{padding:.55rem 1.1rem;font-size:.9rem}
+.btn[disabled]{opacity:.6;cursor:wait}
+.eyebrow{margin:0 0 .6rem;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;font-weight:700;color:var(--brick)}
+.eyebrow--light{color:#e3a592}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(43,45,49,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;padding-top:env(safe-area-inset-top)}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.logo{font-weight:300;font-size:1.35rem;letter-spacing:.32em;color:#fff;text-decoration:none}
+.site-nav{display:flex;align-items:center;gap:26px}
+.site-nav a{color:#e9e5dc;text-decoration:none;font-size:.95rem}
+.site-nav a:hover{color:#fff}
+.site-nav .btn{color:#fff}
+.lang-switch{display:flex;gap:10px;padding-left:6px;border-left:1px solid rgba(255,255,255,.25);padding-left:18px}
+.lang-switch a{font-size:.82rem;letter-spacing:.1em;opacity:.65}
+.lang-switch a.is-current{opacity:1;font-weight:700}
+.nav-toggle{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.nav-toggle__bar,.nav-toggle__bar::before,.nav-toggle__bar::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+.nav-toggle__bar{top:21px}
+.nav-toggle__bar::before{left:0;right:0;top:-7px}
+.nav-toggle__bar::after{left:0;right:0;top:7px}
+.nav-open .nav-toggle__bar{background:transparent}
+.nav-open .nav-toggle__bar::before{transform:translateY(7px) rotate(45deg)}
+.nav-open .nav-toggle__bar::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:center;color:#fff;background-color:var(--graphite);
+	background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='84'%3E%3Cpath d='M0 .5h104M0 42.5h104M0 84.5h104M.5 0v42M52.5 42v42' fill='none' stroke='%23ffffff' stroke-opacity='.055' stroke-width='1.5'/%3E%3C/svg%3E"),linear-gradient(135deg,#2b2d31 0%,#34262a 100%)}
+.hero--image{background-image:linear-gradient(rgba(34,36,40,.72),rgba(34,36,40,.86)),var(--hero-image);background-size:cover;background-position:center}
+.hero__inner{padding:90px 0 70px}
+.hero__title{font-size:clamp(2.5rem,8vw,5.6rem);font-weight:300;letter-spacing:-.02em;max-width:14ch;margin-bottom:.35em}
+.hero__text{max-width:56ch;font-size:1.15rem;color:#e3ded4}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero__stats{display:flex;gap:48px;margin:60px 0 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.hero__stats dt{font-size:clamp(2rem,5vw,3rem);font-weight:300;line-height:1}
+.hero__stats dd{margin:.4rem 0 0;color:#cfc9bd;font-size:.92rem}
+
+/* Sections */
+.section{padding:clamp(64px,9vw,120px) 0}
+.section--beige{background:var(--beige)}
+.section--dark{background:var(--graphite);color:#e9e5dc}
+.section--dark h2,.section--dark h3{color:#fff}
+.section__head{max-width:660px;margin-bottom:clamp(32px,5vw,56px)}
+.split{display:grid;gap:32px}
+.prose{max-width:68ch}
+.prose h1{font-size:clamp(2rem,5vw,3rem)}
+
+/* Services */
+.grid{display:grid;gap:24px}
+.grid--services{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid--projects{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.service{background:#fff;padding:30px 26px;border-top:3px solid var(--brick)}
+.service__num{display:block;font-size:.8rem;letter-spacing:.2em;color:var(--brick);font-weight:700;margin-bottom:18px}
+.service p{margin:0;color:var(--muted)}
+
+/* Advantages */
+.adv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));counter-reset:adv;border-top:1px solid rgba(255,255,255,.15)}
+.adv__item{padding:28px 24px 28px 0;border-bottom:1px solid rgba(255,255,255,.15);counter-increment:adv}
+.adv__item h3::before{content:counter(adv,decimal-leading-zero);display:block;color:#e3a592;font-size:.78rem;letter-spacing:.2em;margin-bottom:10px}
+.adv__item p{margin:0;color:#c9c4b9;font-size:.97rem}
+
+/* Project cards */
+.card{display:block;background:#fff;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.card__media{display:block;aspect-ratio:4/3;background:var(--graphite-2);overflow:hidden}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card__media img{transform:scale(1.04)}
+.card__body{display:block;padding:18px 20px 20px;position:relative}
+.card__city{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.card__title{display:block;font-size:1.15rem;font-weight:600;line-height:1.3;margin-top:4px;padding-right:28px}
+.card__more{position:absolute;right:20px;bottom:20px;color:var(--brick)}
+
+/* Contact + form */
+.contact{display:grid;gap:44px}
+.contact__list{list-style:none;margin:28px 0 0;padding:0}
+.contact__list li{display:flex;flex-direction:column;margin-bottom:16px}
+.contact__list span{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.contact__list a{font-size:1.25rem;color:var(--graphite);text-decoration:none}
+.quote-form{background:#fff;padding:clamp(22px,4vw,36px)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.field input,.field textarea{width:100%;font:inherit;padding:.8rem .9rem;border:1px solid #cfc9bd;background:var(--beige-2);border-radius:2px;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:2px solid var(--brick);outline-offset:0;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;margin-bottom:20px;color:var(--muted)}
+.consent input{margin-top:.3em;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{margin:18px 0 0;padding:12px 14px;border-left:3px solid var(--graphite);background:var(--beige-2)}
+.form-msg.is-ok{border-color:#3d7a4a;background:#e8f2ea}
+.form-msg.is-error{border-color:var(--brick);background:#f7e6e1}
+
+/* Footer */
+.site-footer{background:#1f2023;color:#cfc9bd;padding:56px 0 calc(24px + env(safe-area-inset-bottom))}
+.site-footer__inner{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.logo--footer{color:#fff;margin-bottom:8px}
+.site-footer p{margin:0}
+.site-footer__contact{display:flex;flex-direction:column;gap:6px}
+.site-footer a{color:#e9e5dc;text-decoration:none}
+.site-footer__bottom{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem}
+
+/* Inner pages */
+.page-main{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,110px);min-height:60vh}
+.pagination,.navigation.pagination{margin-top:40px}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap}
+.nav-links a,.nav-links span{padding:8px 14px;border:1px solid #cfc9bd;text-decoration:none;color:var(--graphite)}
+.nav-links .current{background:var(--graphite);color:#fff;border-color:var(--graphite)}
+.back{text-decoration:none;font-size:.95rem}
+.project__head{margin:10px 0 28px}
+.project__head h1{font-size:clamp(2rem,5vw,3.4rem)}
+.project__hero{margin-bottom:36px}
+.project__hero img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.project__text{margin-bottom:12px}
+.project__block{margin-top:56px}
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba__after,.ba__before{position:absolute;inset:0}
+.ba__before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba__label{position:absolute;top:14px;padding:4px 10px;background:rgba(43,45,49,.8);color:#fff;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.ba__label--before{left:14px}
+.ba__label--after{right:14px}
+.ba__handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba__handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--graphite);display:grid;place-items:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.gallery__item{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--graphite-2)}
+.gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery__item:hover img{transform:scale(1.05)}
+.cta{margin-top:72px;padding:clamp(28px,5vw,48px);background:var(--graphite);color:#fff}
+.cta h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}
+.cta p{color:#d9d4c9}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:9000;background:rgba(20,21,23,.94);display:flex;align-items:center;justify-content:center}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:92vw;max-height:84vh;object-fit:contain}
+.lightbox button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer;width:56px;height:56px}
+.lightbox__close{top:max(10px,env(safe-area-inset-top));right:10px}
+.lightbox__prev{left:6px;top:50%;margin-top:-28px}
+.lightbox__next{right:6px;top:50%;margin-top:-28px}
+
+/* Reveal on scroll (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Intro (hidden unless <html class="has-intro">) */
+.yutec-intro{display:none;position:fixed;inset:0;z-index:10000;background:#222428;align-items:center;justify-content:center;overflow:hidden}
+.has-intro .yutec-intro{display:flex;animation:yutecIntroOut .8s ease 5.9s forwards}
+.has-intro .yutec-intro--video{animation-delay:16s}
+.yutec-intro.is-done{animation:none;opacity:0;transition:opacity .6s ease;pointer-events:none}
+@keyframes yutecIntroOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+.yutec-intro__scene{width:100%;height:100%}
+.yutec-intro__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yutec-intro__logo{position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:300;font-size:clamp(46px,13vw,150px);letter-spacing:.32em;padding-left:.32em;color:#f3ede2;opacity:0;pointer-events:none}
+.has-intro .yutec-intro:not(.yutec-intro--video) .yutec-intro__logo{animation:yutecLogo 1.2s ease 4.1s forwards}
+.yutec-intro--video .yutec-intro__logo{top:44%;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.yutec-intro--video.is-logo .yutec-intro__logo{animation:yutecLogo 1s ease forwards}
+@keyframes yutecLogo{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.32em}}
+.yutec-intro__skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:2;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.45);padding:.65rem 1.1rem;font:inherit;font-size:.9rem;letter-spacing:.04em;cursor:pointer}
+.yutec-intro__skip:hover{background:#fff;color:#222}
+
+/* Hand lays a brick into the wall (placeholder animation, SVG) */
+.has-intro .y-mortar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:yMortar 1.5s ease .2s forwards}
+.has-intro .y-placed{opacity:0;animation:yPlaced 4s linear .3s forwards}
+.has-intro .y-hand{opacity:0;animation:yHand 4s cubic-bezier(.45,0,.25,1) .3s forwards}
+.has-intro .y-held{animation:yHeld 4s linear .3s forwards}
+.y-mortar,.y-placed,.y-hand{opacity:0}
+@keyframes yMortar{to{transform:scaleX(1);opacity:1}}
+@keyframes yHand{
+	0%{transform:translate(660px,40px) rotate(10deg);opacity:0}
+	8%{opacity:1}
+	45%{transform:translate(330px,140px) rotate(-5deg)}
+	68%{transform:translate(312px,274px) rotate(0deg)}
+	74%{transform:translate(312px,274px) rotate(0deg)}
+	99%{opacity:1}
+	100%{transform:translate(680px,90px) rotate(8deg);opacity:0}
+}
+@keyframes yHeld{0%,73.9%{opacity:1}74%,100%{opacity:0}}
+@keyframes yPlaced{0%,73.9%{opacity:0}74%{opacity:1}100%{opacity:1}}
+.has-intro .y-mortar{opacity:1}
+
+/* Desktop */
+@media (min-width:900px){
+	.split{grid-template-columns:1fr 1.4fr;gap:72px}
+	.contact{grid-template-columns:1fr 1.3fr;gap:72px}
+	.project{max-width:960px}
+}
+/* Mobile nav */
+@media (max-width:899px){
+	.nav-toggle{display:block}
+	.site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:#2b2d31;padding:8px 20px 22px;border-top:1px solid rgba(255,255,255,.1)}
+	.nav-open .site-nav{display:flex}
+	.site-nav a{padding:12px 0;width:100%;font-size:1.05rem}
+	.site-nav .btn{width:auto;margin-top:10px;padding:.8rem 1.4rem}
+	.lang-switch{border:0;padding:12px 0;gap:18px}
+	.lang-switch a{width:auto}
+	.hero__stats{gap:32px}
+	body{font-size:16.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+	html{scroll-behavior:auto}
+	.yutec-intro{display:none!important}
+	.has-intro body{overflow:auto}
+	*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+	.js .reveal{opacity:1;transform:none}
+}
+
+/* Premium polish */
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.hero__title{font-weight:400}
+h3{font-family:var(--font)}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.btn{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;padding:1.05rem 1.9rem}
+.btn--small{font-size:.72rem;padding:.65rem 1.1rem}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,rgba(0,0,0,.28));pointer-events:none}
+.hero__inner{position:relative;z-index:1}
+.service{transition:transform .3s,box-shadow .3s}
+.service:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(43,45,49,.1)}
+.section__head h2{margin-bottom:.4em}
+.quote-form{box-shadow:0 30px 60px rgba(43,45,49,.08)}
+.site-header{border-bottom:1px solid rgba(255,255,255,.06)}
+</style><body><script>if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-intro')</script><div id="yutec-intro" class="yutec-intro"><svg class="yutec-intro__scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><rect y="312" width="800" height="130" fill="#cfc6b5"/><path fill="#cfc6b5" d="M0 270h308v42H0zM412 270h388v42H412z"/><rect x="0" y="274" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="104" y="274" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="208" y="274" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="416" y="274" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="520" y="274" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="624" y="274" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="728" y="274" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="-52" y="316" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="52" y="316" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="156" y="316" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="260" y="316" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="364" y="316" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="468" y="316" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="572" y="316" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="676" y="316" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="780" y="316" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="0" y="358" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="104" y="358" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="208" y="358" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="312" y="358" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="416" y="358" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="520" y="358" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="624" y="358" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="728" y="358" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="-52" y="400" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="52" y="400" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="156" y="400" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="260" y="400" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="364" y="400" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="468" y="400" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="572" y="400" width="96" height="34" rx="1.5" fill="#8f3f2c"/><rect x="676" y="400" width="96" height="34" rx="1.5" fill="#9c4630"/><rect x="780" y="400" width="96" height="34" rx="1.5" fill="#83392a"/><rect x="0" y="434" width="800" height="16" fill="#1c1d20"/>
+			<rect class="y-mortar" x="308" y="308" width="104" height="9" fill="#e2dac9"/>
+			<rect class="y-placed" x="312" y="274" width="96" height="34" rx="1.5" fill="#9c4630"/>
+			<g class="y-hand">
+				<rect class="y-held" x="0" y="0" width="96" height="34" rx="1.5" fill="#9c4630"/>
+				<rect x="-20" y="-28" width="150" height="46" rx="22" transform="translate(112 -22) rotate(-38)" fill="#3a3d43"/>
+				<rect x="20" y="-26" width="88" height="30" rx="13" fill="#cdb48f" stroke="#8a7152" stroke-width="1.5"/>
+				<rect x="24" y="-6" width="16" height="30" rx="8" fill="#c4a97e" stroke="#8a7152" stroke-width="1.5"/>
+				<rect x="44" y="-6" width="16" height="32" rx="8" fill="#c4a97e" stroke="#8a7152" stroke-width="1.5"/>
+				<rect x="64" y="-6" width="16" height="30" rx="8" fill="#c4a97e" stroke="#8a7152" stroke-width="1.5"/>
+				<rect x="84" y="-6" width="14" height="26" rx="7" fill="#c4a97e" stroke="#8a7152" stroke-width="1.5"/>
+				<ellipse cx="106" cy="12" rx="9" ry="14" fill="#cdb48f" stroke="#8a7152" stroke-width="1.5"/>
+			</g>
+		</svg><div class="yutec-intro__logo">YUTEC</div><button class="yutec-intro__skip" id="yutec-intro-skip">Skip →</button></div><template id="fi"><header class="site-header">
+	<div class="container site-header__inner">
+		<a class="logo" href="#" aria-label="YUTEC">YUTEC</a>
+		<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+			<span class="sr-only">Menu</span><span class="nav-toggle__bar"></span>
+		</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="#about">Yritys</a>
+			<a href="#services">Palvelut</a>
+			<a href="#advantages">Edut</a>
+			<a href="#projects">Projektit</a>
+			<a href="#contact">Yhteystiedot</a>
+			<span class="lang-switch"><a href="?lang=fi" class="is-current">FI</a><a href="?lang=en" class="">EN</a></span>
+			<a class="btn btn--small" href="#contact">Pyydä tarjous</a>
+		</nav>
+	</div>
+</header><main id="main">
+
+	<section class="hero">
+		<div class="container hero__inner">
+			<p class="eyebrow eyebrow--light">Tiili- ja kivimuuraus Suomessa</p>
+			<h1 class="hero__title">Ammattitaitoista muurausta</h1>
+			<p class="hero__text">Teemme huolellista tiili- ja kivimuurausta kotitalouksille ja yrityksille. Selkeä viestintä, sovitut aikataulut ja siisti työmaa.</p>
+			<div class="hero__actions">
+				<a class="btn" href="#contact">Pyydä tarjous</a>
+				<a class="btn btn--ghost" href="#projects">Katso projektit</a>
+			</div>
+			<dl class="hero__stats">
+				<div><dt>4</dt><dd>vuotta kokemusta</dd></div>
+				<div><dt>~20</dt><dd>toteutettua kohdetta</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section id="about" class="section">
+		<div class="container split">
+			<div class="reveal">
+				<p class="eyebrow">Yritys</p>
+				<h2>Yrityksestä</h2>
+			</div>
+			<div class="prose reveal">
+				<p>YUTEC on tiili- ja kivimuuraukseen keskittynyt yritys, joka työskentelee Suomessa. Meillä on neljän vuoden kokemus alalta, ja olemme toteuttaneet noin 20 rakennuskohdetta.</p>
+				<p>Arvostamme huolellista työjälkeä, sovittuja aikatauluja ja avointa yhteydenpitoa. Kerro, mitä olet suunnittelemassa – käymme tarpeen läpi yhdessä ja teemme tarjouksen.</p>
+			</div>
+		</div>
+	</section>
+
+	
+	<section id="services" class="section section--beige">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow">Palvelut</p>
+				<h2>Palvelut</h2>
+				<p>Muuraustyöt suunnitelmasta valmiiseen lopputulokseen.</p>
+			</div>
+			<div class="grid grid--services">
+				<article class="service reveal"><span class="service__num">01</span><h3>Tiilimuuraus</h3><p>Seinät, pilarit ja muut tiilirakenteet huolellisesti toteutettuna.</p></article><article class="service reveal"><span class="service__num">02</span><h3>Kivimuuraus</h3><p>Kivirakenteet pihoihin, julkisivuihin ja sisätiloihin.</p></article><article class="service reveal"><span class="service__num">03</span><h3>Julkisivumuuraus</h3><p>Rakennuksen ulkoseinien tiili- ja kivipinnat.</p></article><article class="service reveal"><span class="service__num">04</span><h3>Pihamuurit ja aidat</h3><p>Pihan muurit, pilarit ja kiviaidat.</p></article><article class="service reveal"><span class="service__num">05</span><h3>Korjaus- ja saumaustyöt</h3><p>Olemassa olevien muurausten korjaus ja saumaus.</p></article>
+			</div>
+		</div>
+	</section>
+	
+
+	<section id="advantages" class="section section--dark">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow eyebrow--light">Edut</p>
+				<h2>Miksi YUTEC</h2>
+				<p>Hyvä muuraus syntyy tarkkuudesta, selkeistä sopimuksista ja siitä, että työstä vastataan loppuun asti.</p>
+			</div>
+			<ol class="adv">
+				<li class="adv__item reveal"><h3>4 vuoden kokemus</h3><p>Neljän vuoden käytännön kokemus muuraustöistä.</p></li><li class="adv__item reveal"><h3>Noin 20 kohdetta</h3><p>Olemme toteuttaneet noin 20 rakennuskohdetta.</p></li><li class="adv__item reveal"><h3>Laadukas ja huoliteltu muuraus</h3><p>Tavoitteenamme on tasainen ja tarkka työjälki.</p></li><li class="adv__item reveal"><h3>Sovituissa aikatauluissa pysyminen</h3><p>Sovimme aikataulun etukäteen ja pidämme siitä kiinni.</p></li><li class="adv__item reveal"><h3>Huomio yksityiskohtiin</h3><p>Saumat, linjat ja viimeistely tehdään huolella.</p></li><li class="adv__item reveal"><h3>Vastuullisuus</h3><p>Vastaamme työstämme alusta loppuun.</p></li><li class="adv__item reveal"><h3>Siisti työmaa</h3><p>Pidämme työmaan siistinä koko työn ajan.</p></li><li class="adv__item reveal"><h3>Yhteydenpito koko työn ajan</h3><p>Pidämme tilaajan ajan tasalla työn edetessä.</p></li>
+			</ol>
+		</div>
+	</section>
+
+	<section id="projects" class="section">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow">Projektit</p>
+				<h2>Valitut projektit</h2>
+				<p>Katso otos toteuttamistamme kohteista.</p>
+			</div>
+			
+				<p>Projekteja lisätään pian.</p>
+			
+		</div>
+	</section>
+
+	<section id="contact" class="section section--beige">
+		<div class="container contact">
+			<div class="reveal">
+				<p class="eyebrow">Yhteystiedot</p>
+				<h2>Pyydä tarjous</h2>
+				<p>Kerro lyhyesti kohteesta, niin otamme yhteyttä.</p>
+				
+			</div>
+			<div class="reveal">
+				<div class="quote-form"><div class="field"><label>Nimi<input disabled></label></div><div class="field"><label>Puhelin tai sähköposti<input disabled></label></div><div class="field"><label>Paikkakunta<input disabled></label></div><div class="field"><label>Kohteen kuvaus<textarea rows="4" disabled></textarea></label></div><label><input disabled type="checkbox"> Hyväksyn, että antamiani tietoja käytetään tarjouspyyntöön vastaamiseen.</label><p><button class="btn" disabled>Lähetä tarjouspyyntö</button></p><small>Esikatselu – lähetys ei ole käytössä.</small></div>
+			</div>
+		</div>
+	</section>
+
+</main><footer class="site-footer"><div class="container"><small>© YUTEC. Kaikki oikeudet pidätetään.</small></div></footer></template><div id="view"><header class="site-header">
+	<div class="container site-header__inner">
+		<a class="logo" href="#" aria-label="YUTEC">YUTEC</a>
+		<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+			<span class="sr-only">Menu</span><span class="nav-toggle__bar"></span>
+		</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="#about">Company</a>
+			<a href="#services">Services</a>
+			<a href="#advantages">Why YUTEC</a>
+			<a href="#projects">Projects</a>
+			<a href="#contact">Contact</a>
+			<span class="lang-switch"><a href="?lang=fi" class="">FI</a><a href="?lang=en" class="is-current">EN</a></span>
+			<a class="btn btn--small" href="#contact">Request a quote</a>
+		</nav>
+	</div>
+</header><main id="main">
+
+	<section class="hero">
+		<div class="container hero__inner">
+			<p class="eyebrow eyebrow--light">Brick and stone masonry in Finland</p>
+			<h1 class="hero__title">Professional masonry</h1>
+			<p class="hero__text">We build careful brick and stone masonry for homes and businesses. Clear communication, agreed schedules and a tidy worksite.</p>
+			<div class="hero__actions">
+				<a class="btn" href="#contact">Request a quote</a>
+				<a class="btn btn--ghost" href="#projects">View projects</a>
+			</div>
+			<dl class="hero__stats">
+				<div><dt>4</dt><dd>years of experience</dd></div>
+				<div><dt>~20</dt><dd>completed projects</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section id="about" class="section">
+		<div class="container split">
+			<div class="reveal">
+				<p class="eyebrow">Company</p>
+				<h2>About the company</h2>
+			</div>
+			<div class="prose reveal">
+				<p>YUTEC is a company focused on brick and stone masonry, working in Finland. We have four years of experience in the trade and have completed around 20 building projects.</p>
+				<p>We value careful workmanship, agreed schedules and open communication. Tell us what you are planning – we will go through your needs together and prepare a quote.</p>
+			</div>
+		</div>
+	</section>
+
+	
+	<section id="services" class="section section--beige">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow">Services</p>
+				<h2>Services</h2>
+				<p>Masonry work from plan to finished result.</p>
+			</div>
+			<div class="grid grid--services">
+				<article class="service reveal"><span class="service__num">01</span><h3>Brick masonry</h3><p>Walls, pillars and other brick structures built with care.</p></article><article class="service reveal"><span class="service__num">02</span><h3>Stone masonry</h3><p>Stone structures for yards, facades and interiors.</p></article><article class="service reveal"><span class="service__num">03</span><h3>Facade masonry</h3><p>Brick and stone surfaces for a building’s exterior walls.</p></article><article class="service reveal"><span class="service__num">04</span><h3>Garden walls and fences</h3><p>Garden walls, pillars and stone fences.</p></article><article class="service reveal"><span class="service__num">05</span><h3>Repair and repointing</h3><p>Repair and repointing of existing masonry.</p></article>
+			</div>
+		</div>
+	</section>
+	
+
+	<section id="advantages" class="section section--dark">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow eyebrow--light">Why YUTEC</p>
+				<h2>Why YUTEC</h2>
+				<p>Good masonry comes from precision, clear agreements and taking responsibility for the work from start to finish.</p>
+			</div>
+			<ol class="adv">
+				<li class="adv__item reveal"><h3>4 years of experience</h3><p>Four years of hands-on experience in masonry work.</p></li><li class="adv__item reveal"><h3>Around 20 projects</h3><p>We have completed around 20 building projects.</p></li><li class="adv__item reveal"><h3>Quality, tidy masonry</h3><p>We aim for even, precise and neat workmanship.</p></li><li class="adv__item reveal"><h3>Agreed schedules kept</h3><p>We agree the schedule in advance and stick to it.</p></li><li class="adv__item reveal"><h3>Attention to detail</h3><p>Joints, lines and finishing are done with care.</p></li><li class="adv__item reveal"><h3>Responsibility</h3><p>We take responsibility for our work from start to finish.</p></li><li class="adv__item reveal"><h3>A clean worksite</h3><p>We keep the worksite tidy throughout the job.</p></li><li class="adv__item reveal"><h3>Communication throughout</h3><p>We keep the client informed as the work progresses.</p></li>
+			</ol>
+		</div>
+	</section>
+
+	<section id="projects" class="section">
+		<div class="container">
+			<div class="section__head reveal">
+				<p class="eyebrow">Projects</p>
+				<h2>Featured projects</h2>
+				<p>A selection of our recent work.</p>
+			</div>
+			
+				<p>Projects will be added soon.</p>
+			
+		</div>
+	</section>
+
+	<section id="contact" class="section section--beige">
+		<div class="container contact">
+			<div class="reveal">
+				<p class="eyebrow">Contact</p>
+				<h2>Request a quote</h2>
+				<p>Tell us briefly about your project and we will get in touch.</p>
+				
+			</div>
+			<div class="reveal">
+				<div class="quote-form"><div class="field"><label>Name<input disabled></label></div><div class="field"><label>Phone or email<input disabled></label></div><div class="field"><label>City<input disabled></label></div><div class="field"><label>Describe the job<textarea rows="4" disabled></textarea></label></div><label><input disabled type="checkbox"> I agree that the details I provide are used to respond to my request.</label><p><button class="btn" disabled>Send request</button></p><small>Preview only – sending is disabled.</small></div>
+			</div>
+		</div>
+	</section>
+
+</main><footer class="site-footer"><div class="container"><small>© YUTEC. All rights reserved.</small></div></footer></div><script>if(new URLSearchParams(location.search).get("lang")==="fi"){document.documentElement.lang="fi";document.querySelector("#view").innerHTML=document.querySelector("#fi").innerHTML;document.querySelector("#yutec-intro-skip").textContent="Ohita →"}</script><script>(function () {
+	'use strict';
+
+	var doc = document;
+	var root = doc.documentElement;
+
+	function ready(fn) {
+		if (doc.readyState !== 'loading') { fn(); } else { doc.addEventListener('DOMContentLoaded', fn); }
+	}
+
+	/* ---- Mobile navigation ---- */
+	function initNav() {
+		var toggle = doc.querySelector('.nav-toggle');
+		if (!toggle) { return; }
+		function setOpen(open) {
+			doc.body.classList.toggle('nav-open', open);
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		}
+		toggle.addEventListener('click', function () { setOpen(!doc.body.classList.contains('nav-open')); });
+		doc.querySelectorAll('.site-nav a').forEach(function (a) {
+			a.addEventListener('click', function () { setOpen(false); });
+		});
+		doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); } });
+	}
+
+	/* ---- Intro: never blocks, can always be skipped ---- */
+	function initIntro() {
+		var el = doc.getElementById('yutec-intro');
+		if (!el) { return; }
+		if (!root.classList.contains('has-intro')) {
+			if (el.parentNode) { el.parentNode.removeChild(el); }
+			return;
+		}
+		try { sessionStorage.setItem('yutecIntro', '1'); } catch (e) {}
+
+		var done = false;
+		var timers = [];
+		function finish() {
+			if (done) { return; }
+			done = true;
+			timers.forEach(clearTimeout);
+			el.classList.add('is-done');
+			setTimeout(function () {
+				root.classList.remove('has-intro');
+				if (el.parentNode) { el.parentNode.removeChild(el); }
+			}, 700);
+		}
+
+		el.addEventListener('click', finish);
+		var skip = doc.getElementById('yutec-intro-skip');
+		if (skip) { skip.addEventListener('click', function (e) { e.stopPropagation(); finish(); }); skip.focus({ preventScroll: true }); }
+		doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { finish(); } });
+
+		var video = el.querySelector('video');
+		if (video) {
+			video.addEventListener('ended', function () {
+				el.classList.add('is-logo');
+				timers.push(setTimeout(finish, 2200));
+			});
+			video.addEventListener('error', finish);
+			var p = video.play();
+			if (p && p.catch) { p.catch(finish); }
+			timers.push(setTimeout(finish, 15000));
+		} else {
+			timers.push(setTimeout(finish, 6400));
+		}
+	}
+
+	/* ---- Reveal on scroll ---- */
+	function initReveal() {
+		var els = doc.querySelectorAll('.reveal');
+		var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!('IntersectionObserver' in window) || reduce) {
+			els.forEach(function (e) { e.classList.add('in'); });
+			return;
+		}
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+			});
+		}, { threshold: 0.12 });
+		els.forEach(function (e) { io.observe(e); });
+	}
+
+	/* ---- Before / after slider ---- */
+	function initBeforeAfter() {
+		doc.querySelectorAll('.ba').forEach(function (box) {
+			var range = box.querySelector('input[type=range]');
+			if (!range) { return; }
+			function set() { box.style.setProperty('--pos', range.value + '%'); }
+			range.addEventListener('input', set);
+			set();
+		});
+	}
+
+	/* ---- Lightbox ---- */
+	function initLightbox() {
+		var links = [].slice.call(doc.querySelectorAll('.js-lightbox'));
+		if (!links.length) { return; }
+		var closeLabel = (links[0].getAttribute('data-close')) || 'Close';
+		var box = doc.createElement('div');
+		box.className = 'lightbox';
+		box.hidden = true;
+		box.setAttribute('role', 'dialog');
+		box.setAttribute('aria-modal', 'true');
+		box.innerHTML = '<button type="button" class="lightbox__close" aria-label="' + closeLabel + '">&times;</button>' +
+			'<button type="button" class="lightbox__prev" aria-label="Previous">&lsaquo;</button>' +
+			'<img alt="">' +
+			'<button type="button" class="lightbox__next" aria-label="Next">&rsaquo;</button>';
+		doc.body.appendChild(box);
+		var img = box.querySelector('img');
+		var idx = 0;
+		var opener = null;
+
+		function show(n) {
+			idx = (n + links.length) % links.length;
+			img.src = links[idx].href;
+			img.alt = links[idx].getAttribute('data-alt') || '';
+		}
+		function open(n, from) {
+			opener = from;
+			show(n);
+			box.hidden = false;
+			doc.body.classList.add('lb-open');
+			box.querySelector('.lightbox__close').focus();
+		}
+		function close() {
+			box.hidden = true;
+			doc.body.classList.remove('lb-open');
+			img.removeAttribute('src');
+			if (opener) { opener.focus(); }
+		}
+		links.forEach(function (a, n) {
+			a.addEventListener('click', function (e) { e.preventDefault(); open(n, a); });
+		});
+		box.querySelector('.lightbox__close').addEventListener('click', close);
+		box.querySelector('.lightbox__prev').addEventListener('click', function () { show(idx - 1); });
+		box.querySelector('.lightbox__next').addEventListener('click', function () { show(idx + 1); });
+		box.addEventListener('click', function (e) { if (e.target === box) { close(); } });
+		doc.addEventListener('keydown', function (e) {
+			if (box.hidden) { return; }
+			if (e.key === 'Escape') { close(); }
+			if (e.key === 'ArrowLeft') { show(idx - 1); }
+			if (e.key === 'ArrowRight') { show(idx + 1); }
+		});
+	}
+
+	/* ---- Quote form (AJAX; falls back to a normal POST without JS) ---- */
+	function initForm() {
+		var form = doc.querySelector('.js-quote-form');
+		if (!form || !window.fetch || !window.FormData || !window.YUTEC) { return; }
+		var msg = form.querySelector('.form-msg');
+		var btn = form.querySelector('button[type=submit]');
+
+		function show(text, ok) {
+			msg.textContent = text;
+			msg.className = 'form-msg ' + (ok ? 'is-ok' : 'is-error');
+			msg.hidden = false;
+		}
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!form.checkValidity()) { form.reportValidity(); return; }
+			var label = btn.textContent;
+			btn.disabled = true;
+			btn.textContent = btn.getAttribute('data-sending') || label;
+
+			fetch(window.YUTEC.ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (d) {
+					if (!d || typeof d !== 'object' || !d.message) { throw new Error('bad response'); }
+					show(d.message, !!d.ok);
+					if (d.ok) { form.reset(); }
+				})
+				.catch(function () { show(form.getAttribute('data-error') || 'Error', false); })
+				.then(function () { btn.disabled = false; btn.textContent = label; });
+		});
+	}
+
+	ready(function () {
+		initNav();
+		initIntro();
+		initReveal();
+		initBeforeAfter();
+		initLightbox();
+		initForm();
+	});
+})();
+</script></body></html>
